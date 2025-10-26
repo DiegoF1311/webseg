@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Línea de Tiempo Interactiva</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header fijo -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <h1>La historia de la clasificación</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="addEvent()">
+                    <span class="btn-icon">+</span>
+                    <span>Nuevo Evento</span>
+                </button>
+                <button class="btn btn-outline" onclick="resetTimeline()">
+                    <span class="btn-icon">↺</span>
+                    <span>Reset</span>
+                </button>
+            </div>
+        </div>
+        <div class="progress-bar" id="progressBar"></div>
+    </header>
+
+    <!-- Indicador de scroll -->
+    <div class="scroll-indicator">
+        <div class="scroll-arrow">↓</div>
+        <span>Scroll para explorar</span>
+    </div>
+
+    <!-- Contenedor principal -->
+    <main class="main-container">
+        <div class="timeline-container">
+            <div class="timeline-line">
+                <div class="timeline-line-progress" id="timelineProgress"></div>
+            </div>
+            <div class="timeline" id="timeline"></div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-header">
+                <h2>✨ Crear Nuevo Evento</h2>
+                <p>Agrega un momento importante a tu línea de tiempo</p>
+            </div>
+            <form id="eventForm" onsubmit="submitEvent(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="eventDate">
+                            <span class="label-icon">📅</span>
+                            Fecha
+                        </label>
+                        <input type="text" id="eventDate" placeholder="Ej: Marzo 2024" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventColor">
+                            <span class="label-icon">🎨</span>
+                            Color
+                        </label>
+                        <select id="eventColor" required>
+                            <option value="#6366f1">Índigo</option>
+                            <option value="#ec4899">Rosa</option>
+                            <option value="#10b981">Esmeralda</option>
+                            <option value="#f59e0b">Ámbar</option>
+                            <option value="#8b5cf6">Violeta</option>
+                            <option value="#06b6d4">Cian</option>
+                            <option value="#ef4444">Rojo</option>
+                            <option value="#14b8a6">Turquesa</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="eventTitle">
+                        <span class="label-icon">📝</span>
+                        Título del Evento
+                    </label>
+                    <input type="text" id="eventTitle" placeholder="Nombre del evento" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">
+                        <span class="label-icon">📄</span>
+                        Descripción
+                    </label>
+                    <textarea id="eventDescription" placeholder="Describe los detalles del evento..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="eventImage">
+                        <span class="label-icon">🖼️</span>
+                        URL de Imagen (opcional)
+                    </label>
+                    <input type="url" id="eventImage" placeholder="https://ejemplo.com/imagen.jpg">
+                    <small>Puedes usar URLs de Unsplash, Pexels, etc.</small>
+                </div>
+                <button type="submit" class="btn btn-primary btn-submit">
+                    <span class="btn-icon">✓</span>
+                    <span>Crear Evento</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
